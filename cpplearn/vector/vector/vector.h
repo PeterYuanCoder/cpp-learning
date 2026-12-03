@@ -30,13 +30,13 @@ namespace space
 			return _start[pos];
 		}
 
-		const T* operator[](size_t pos) const
+		const T& operator[](size_t pos) const
 		{
 			assert(pos < size());
 			return _start[pos];
 		}
 
-		void reserse(size_t n);
+		void reserve(size_t n);
 		//void resize(size_t n, const T& val);
 
 		void push_back(const T& x);
@@ -55,7 +55,7 @@ namespace space
 	};
 
 	template<class T>
-	void vector<T>::reserse(size_t n)
+	void vector<T>::reserve(size_t n)
 	{
 		//不考虑缩容
 		if (n > capacity())
@@ -83,13 +83,13 @@ namespace space
 			reserve(newCapacity);
 		}
 		*_finish = x;
-		_finishi++;
+		_finish++;
 	}
 
 	template<class T>
-	void pop_back()
+	void vector<T>::pop_back()
 	{
-		assert(!empty);
+		assert(!empty());
 		--_finish;
 	}
 
@@ -104,7 +104,7 @@ namespace space
 		if (_finish == _end_of_storage)
 		{
 			size_t len = _finish - _start;
-			size_t newCapacity = capacity == 0 ? 4 : capacity * 2;
+			size_t newCapacity = capacity == 0 ? 4 : capacity() * 2;
 			reserve(newCapacity);
 			pos = _start + len;      // 扩容后更新pos，解决pos失效的问题
 		}
