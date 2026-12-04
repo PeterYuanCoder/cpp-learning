@@ -1,34 +1,64 @@
-# Build and Release Folders
+# ============================================================
+# Visual Studio 生成目录（整个目录都不进版本库）
+# ============================================================
+Debug/
+Release/
+x64/
+Win32/
+AnyCPU/
+[Bb]in/
+[Oo]bj/
 bin-debug/
 bin-release/
-[Oo]bj/
-[Bb]in/
-
-# Other files and folders
+.vs/
 .settings/
 
-# Executables
+# ============================================================
+# Visual Studio 编译中间文件
+# ============================================================
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.ipdb
+*.iobj
+*.exp
+*.lib
+*.tlog
+*.recipe
+*.lastbuildstate
+*.FileListAbsolute.txt
+*.Build.CppClean.log
+*.aps
+*.log
+*.vsidx
+*.enc
+*.db
+*.ipch
+*.VC.db
+*.VC.VC.opendb
+
+# ============================================================
+# 可执行文件与安装包
+# ============================================================
+*.exe
+*.dll
 *.swf
 *.air
 *.ipa
 *.apk
 
-#过滤掉不想要文件和文件夹
-*.exe
+# ============================================================
+# 解决方案 / 工程文件（按你当前的习惯保持忽略）
+# 注意：忽略后别人 clone 下来无法直接打开解决方案
+# ============================================================
 *.sln
 *.vcxproj
 *.filters
 *.user
 *.suo
-*.db
-*.ipch
-Debug/
-.vs
-Release/
 
+# ============================================================
 # NuGet 还原生成的本地 packages 目录
+# ============================================================
 packages/
-
-# Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
-# should NOT be excluded as they contain compiler settings and other important
-# information for Eclipse / Flash Builder.
