@@ -281,6 +281,31 @@ public:
 		Person::~Person();
 		cout << "~Student()" << endl;
 	}
+
+
+	// 析构函数名会被处理成destructor，所以构成隐藏，因为多态一个原因，具体后面讲
+	/*destructor() {
+		Person::destructor();
+	}*/
+
 protected:
 	int _num;
+};
+
+
+//c++11防止类被继承
+class Base final
+{
+public:
+	void func5() 
+	{ 
+		cout << "Base::func5" << endl;
+	}
+protected:
+	int a = 1;
+
+	//c++98的方法
+private:
+	Base()      //将构造函数私有，继承之后没有构造函数也使用不了。
+	{ }
 };
