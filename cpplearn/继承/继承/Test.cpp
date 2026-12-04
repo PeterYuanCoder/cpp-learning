@@ -218,94 +218,218 @@ using namespace std;
 
 
 /////////////////////////////////////////////////////////////////////////////
+//class Person
+//{
+//public:
+//	Person(const char* name)
+//		:_name(name)
+//	{
+//		cout << "Person()" << endl;
+//	}
+//
+//	Person(const Person& p)
+//		:_name(p._name)
+//	{
+//		cout << "Person(const Person& p)" << endl;
+//	}
+//
+//	Person& operator=(const Person& p)
+//	{
+//		cout << "Person operator=(const Person& p)" << endl;
+//		if (this != &p)
+//		{
+//			_name = p._name;
+//		}
+//		return *this;
+//	}
+//	~Person()
+//	{
+//		cout << "~Person" << endl;
+//	}
+//protected:
+//	string _name;   //姓名
+//};
+//
+//class Student :public Person
+//{
+//public:
+//	Student(const char* _name, int num)
+//		:Person(_name)   //调用基类的Person带参构造
+//		, _num(num)
+//	{
+//		cout << "Student()" << endl;
+//	}
+//
+//	Student(const Student& s)
+//		:Person(s)
+//		, _num(s._num)
+//	{
+//		cout << "Student()" << endl;
+//	}
+//
+//	Student& operator=(const Student& s)
+//	{
+//		if (this != &s)
+//		{
+//			Person::operator=(s);   //调用基类的重载
+//			_num = s._num;
+//		}
+//		return *this;
+//	}
+//
+//	~Student()
+//	{
+//		//Person::~Person();        //无需调用基类的析构函数，我们在析构派生类之后会自动调用基类的析构函数
+//		cout << "~Student()" << endl;
+//	}
+//
+//
+//	// 析构函数名会被处理成destructor，所以构成隐藏，因为多态一个原因，具体后面讲
+//	/*destructor() {
+//		Person::destructor();
+//	}*/
+//
+//protected:
+//	int _num;
+//};
+//
+//
+////c++11防止类被继承
+//class Base final
+//{
+//public:
+//	void func5() 
+//	{ 
+//		cout << "Base::func5" << endl;
+//	}
+//protected:
+//	int a = 1;
+//
+//	//c++98的方法
+//private:
+//	Base()      //将构造函数私有，继承之后没有构造函数也使用不了。
+//	{ }
+//};
+//
+//
+//int main()
+//{
+//	Student s1("张三", 19);
+//	Student s2(s1);
+//
+//	Student s3("李四", 31);
+//	s1 = s3;
+//
+//	return 0;
+//}
+
+////////////////////////////////////////////////////////////////
+
+//// 前置声明
+//class Student;
+//
+//class Person
+//{
+//public:
+//	friend void Display(const Person& p, const Student& s);    //这里友元调用了Student所以我们要提前声明一下
+//protected:
+//	string _name; // 姓名
+//};
+//
+//class Student : public Person
+//{
+//public:
+//	friend void Display(const Person& p, const Student& s);
+//protected:
+//	int _stuNum; // 学号
+//};
+//
+//void Display(const Person & p, const Student & s)
+//{
+//	cout << p._name << endl;
+//	cout << s._stuNum << endl;
+//}
+//
+//int main()
+//{
+//	Person p;
+//	Student s;
+//	Display(p, s);
+//
+//	return 0;
+//}
+
+/////////////////////////////////////////////////////////////////////////////////
+
+//class Person
+//{
+//public:
+//	string _name;
+//	static int _count;
+//};
+//int Person::_count = 0;
+//
+//class Student : public Person
+//{
+//protected:
+//	int _stuNum;
+//};
+//
+//int main()
+//{
+//	Person p;
+//	Student s;
+//	// 这里的运行结果可以看到非静态成员_name的地址是不一样的
+//	// 说明派生类继承下来了，父派生类对象各有一份
+//	cout << &p._name << endl;
+//	cout << &s._name << endl;
+//
+//	// 这里的运行结果可以看到静态成员_count的地址是一样的
+//	// 说明派生类和基类共用同一份静态成员
+//	cout << &p._count << endl;
+//	cout << &s._count << endl;
+//
+//	// 公有的情况下，父派生类指定类域都可以访问静态成员
+//	cout << &Person::_count << endl;
+//	cout << &Student::_count << endl;
+//}
+//
+/////////////////////////////////////////////////////////////////
+
 class Person
 {
 public:
-	Person(const char* name)
-		:_name(name)
-	{
-		cout << "Person()" << endl;
-	}
-
-	Person(const Person& p)
-		:_name(p._name)
-	{
-		cout << "Person(const Person& p)" << endl;
-	}
-
-	Person& operator=(const Person& p)
-	{
-		cout << "Person operator=(const Person& p)" << endl;
-		if (this != &p)
-		{
-			_name = p._name;
-		}
-		return *this;
-	}
-	~Person()
-	{
-		cout << "~Person" << endl;
-	}
-protected:
-	string _name;   //姓名
+	string _name; // 姓名
+	int _tel;
+	int age;
+	//...
 };
-
-class Student :public Person
+class Student : virtual public Person
 {
-public:
-	Student(const char* _name, int num)
-		:Person(_name)   //调用基类的Person带参构造
-		, _num(num)
-	{
-		cout << "Student()" << endl;
-	}
-
-	Student(const Student& s)
-		:Person(s)
-		, _num(s._num)
-	{
-		cout << "Student()" << endl;
-	}
-
-	Student& operator=(const Student& s)
-	{
-		if (this != &s)
-		{
-			Person::operator=(s);   //调用基类的重载
-			_num = s._num;
-		}
-	}
-
-	~Student()
-	{
-		Person::~Person();
-		cout << "~Student()" << endl;
-	}
-
-
-	// 析构函数名会被处理成destructor，所以构成隐藏，因为多态一个原因，具体后面讲
-	/*destructor() {
-		Person::destructor();
-	}*/
-
 protected:
-	int _num;
+	int _num; //学号
 };
-
-
-//c++11防止类被继承
-class Base final
+class Teacher : virtual public Person
 {
-public:
-	void func5() 
-	{ 
-		cout << "Base::func5" << endl;
-	}
 protected:
-	int a = 1;
-
-	//c++98的方法
-private:
-	Base()      //将构造函数私有，继承之后没有构造函数也使用不了。
-	{ }
+	int _id; // 职工编号
 };
+
+class Assistant : public Student, public Teacher
+{
+protected:
+	string _majorCourse; // 主修课程
+};
+
+int main()
+{
+	// 编译报错：error C2385: 对“_name”的访问不明确
+	Assistant a;
+	a._name = "peter";
+
+	// 需要显示指定访问哪个基类的成员可以解决二义性问题，但是数据冗余问题无法解决
+	a.Student::_name = "xxx";
+	a.Teacher::_name = "yyy";
+
+	return 0;
+}
